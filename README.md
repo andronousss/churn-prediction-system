@@ -55,6 +55,7 @@ python -m venv .venv
 
 pip install -r requirements.txt
 python src/churn/data.py        # downloads the Telco dataset into data/
+python src/churn/model.py       # trains the baseline model, prints metrics
 pytest                          # runs the tests
 jupyter notebook notebooks/     # opens the analysis notebooks
 ```
@@ -72,3 +73,4 @@ jupyter notebook notebooks/     # opens the analysis notebooks
 
 - DIP-1: project setup
 - DIP-2: Python environment, Telco dataset loader, first data analysis (`notebooks/01_telco_eda.ipynb`)
+- DIP-3: baseline model, logistic regression, ROC-AUC 0.84 (see [docs/experiments.md](docs/experiments.md))
