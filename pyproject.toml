@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Lets tests write `from churn.data import ...` without installing the package.
+pythonpath = ["src"]
+testpaths = ["tests"]
