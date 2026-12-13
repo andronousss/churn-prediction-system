@@ -34,13 +34,30 @@ additional: Telco Customer Churn, OULAD.
 ```
 docs/       project documents (proposal, requirements, reports)
 diagrams/   context, use case and component diagrams (.drawio sources + .png)
-src/        application source code
+notebooks/  Jupyter notebooks with data analysis (EDA) and experiments
+src/        application source code (Python package `churn`)
 tests/      automated tests
 config/     configuration files (no secrets)
 ```
 
 Datasets (`data/`), trained models and `.env` files are not stored in the
 repository (see `.gitignore`).
+
+## Getting started
+
+```bash
+git clone https://github.com/andronousss/churn-prediction-system.git
+cd churn-prediction-system
+
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # macOS / Linux
+
+pip install -r requirements.txt
+python src/churn/data.py        # downloads the Telco dataset into data/
+pytest                          # runs the tests
+jupyter notebook notebooks/     # opens the analysis notebooks
+```
 
 ## Workflow
 
@@ -53,4 +70,5 @@ repository (see `.gitignore`).
 
 ## Status
 
-Project setup (DIP-1).
+- DIP-1: project setup
+- DIP-2: Python environment, Telco dataset loader, first data analysis (`notebooks/01_telco_eda.ipynb`)
