@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets (never commit!)
+.env
+.env.*
+!.env.example
+
+# Datasets and trained models (too large for git, downloaded separately)
+data/
+models/
+*.csv
+*.parquet
+*.pkl
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
