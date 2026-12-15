@@ -31,3 +31,14 @@ and **recall** (share of real churners the model catches), with precision and F1
 
 **Next:** gradient boosting (CatBoost), cross-validation instead of one split,
 choosing the decision threshold, explaining predictions (SHAP).
+
+## Paper experiment: 5 models x 2 datasets, SHAP agreement (2026-12-13)
+
+Separate study for the IEEE Digital Generation 2027 paper; full details in
+[`experiments/paper/README.md`](../experiments/paper/README.md).
+
+- Repeated stratified 5-fold CV (15 folds) instead of one split.
+- IBM Telco: all models 0.838-0.845 ROC-AUC; logistic regression (0.845) is as good as CatBoost (0.843).
+- MLC++ churn: tree ensembles 0.917-0.924 vs logistic regression 0.826.
+- SHAP rankings of equally accurate models disagree when features are near-duplicates
+  (e.g. day minutes and day charge); grouping correlated features fixes most of it.

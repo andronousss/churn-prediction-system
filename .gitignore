@@ -26,3 +26,9 @@ models/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Paper experiment results are small and must stay in git
+!experiments/paper/results/*.csv
+
+# CatBoost training logs
+catboost_info/
