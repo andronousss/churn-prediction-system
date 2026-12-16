@@ -1,0 +1,13 @@
+dataset,variant,pairs,kendall_tau,top5_jaccard,top3_local_jaccard
+orange,dedup,LR vs tree model,0.718,0.667,0.387
+orange,dedup,"same model, other seed",0.967,1.0,0.854
+orange,dedup,tree vs tree model,0.875,1.0,0.588
+orange,full,LR vs tree model,0.493,0.443,0.244
+orange,full,"same model, other seed",0.905,0.922,0.784
+orange,full,tree vs tree model,0.586,0.619,0.469
+telco,dedup,LR vs tree model,0.747,0.693,0.564
+telco,dedup,"same model, other seed",0.929,0.918,0.801
+telco,dedup,tree vs tree model,0.776,0.748,0.59
+telco,full,LR vs tree model,0.727,0.681,0.464
+telco,full,"same model, other seed",0.931,0.813,0.772
+telco,full,tree vs tree model,0.785,0.614,0.56
