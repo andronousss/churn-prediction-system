@@ -30,7 +30,16 @@ python experiments/paper/datasets.py         # download + print dataset summary
 python experiments/paper/run_experiments.py  # ~20 min on 4 CPU cores
 python experiments/paper/analyze.py          # tables + statistical tests
 python experiments/paper/make_figures.py     # figures/ for the paper
+python experiments/paper/run_extensions.py   # follow-up experiments, ~40 min
+python experiments/paper/analyze_extensions.py
 ```
+
+## Follow-up experiments (`run_extensions.py`)
+
+- **Seed baseline**: each tree model trained with seeds 0, 1, 2; agreement between seeds of the same model.
+- **De-duplication**: retrain without near-duplicate features (|Spearman| >= 0.8, first one kept).
+- **Local agreement**: top-3 SHAP reasons per subscriber, Jaccard overlap between models / seeds.
+- Statistics: `analyze.py` also reports the Nadeau-Bengio corrected resampled t-test (Holm-adjusted).
 
 ## Files
 
@@ -43,6 +52,7 @@ python experiments/paper/make_figures.py     # figures/ for the paper
 | `results/stability_within.csv` | within-model stability (Table III) |
 | `results/agreement_between*.csv` | between-model agreement, raw and grouped (Fig. 2) |
 | `results/top_features.csv` | mean importance and rank of every feature |
+| `results/ext_*.csv` | follow-up experiments; `ext_summary.csv` is Table IV |
 | `figures/` | Fig. 1 and Fig. 2 |
 
 ## Main results
@@ -51,3 +61,7 @@ python experiments/paper/make_figures.py     # figures/ for the paper
 |---------|-------------:|-----------:|------------------------------------------:|
 | IBM Telco | 0.845 (LR) | 0.845 | 0.79 -> 0.79 |
 | MLC++ churn | 0.924 (CatBoost) | 0.826 | 0.60 -> 0.84 |
+
+Follow-up (5 folds): seed-to-seed tau 0.93 (Telco) / 0.90 (MLC++); tree-vs-tree tau on MLC++
+0.59 -> 0.87 after removing duplicates, with no loss of ROC-AUC (max change 0.003);
+top-3 reasons per subscriber, tree vs tree: Jaccard 0.47-0.59 vs 0.77-0.85 for seeds.
