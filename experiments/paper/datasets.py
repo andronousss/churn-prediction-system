@@ -1,4 +1,4 @@
-"""Load the three public churn datasets used in the paper.
+"""Load the public churn datasets for the paper.
 
 Both files are downloaded once into data/ at the repository root
 (data/ is gitignored, so datasets never get into git).
@@ -6,7 +6,7 @@ Both files are downloaded once into data/ at the repository root
 - telco:  IBM Telco Customer Churn, 7,043 subscribers, 26.5% churn.
 - orange: Orange/BigML telecom churn as distributed by the PMLB benchmark
           ("churn" dataset), 5,000 subscribers, 14.1% churn.
-- oulad:  Open University Learning Analytics Dataset (Kuzilek et al., 2017),
+- oulad:  (optional, not in the paper) Open University Learning Analytics Dataset (Kuzilek et al., 2017),
           a non-telecom subscription service: students who are still enrolled
           on day 30 of a module, churn = later withdrawal. 27,466 rows, 18.3% churn.
 """
@@ -156,7 +156,9 @@ def load_oulad() -> tuple[pd.DataFrame, pd.Series, list[str]]:
     return X, y, categorical
 
 
-DATASETS = {"telco": load_telco, "orange": load_orange, "oulad": load_oulad}
+# The paper uses only Telco and MLC++. OULAD is kept as an optional loader
+# (not part of the published experiment): add "oulad": load_oulad to use it.
+DATASETS = {"telco": load_telco, "orange": load_orange}
 
 if __name__ == "__main__":
     for name, loader in DATASETS.items():
