@@ -151,6 +151,8 @@ def load_oulad() -> tuple[pd.DataFrame, pd.Series, list[str]]:
     categorical = ["code_module", "gender", "region", "highest_education",
                    "imd_band", "age_band", "disability"]
     X[categorical] = X[categorical].astype(str)
+    numeric = [c for c in X.columns if c not in categorical]
+    X[numeric] = X[numeric].astype(float)
     return X, y, categorical
 
 
