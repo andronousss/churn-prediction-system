@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import friedmanchisquare, kendalltau, spearmanr, wilcoxon
+from scipy.stats import friedmanchisquare, kendalltau, spearmanr, t as t_dist, wilcoxon
 
 from datasets import DATASETS
 
@@ -32,6 +32,18 @@ def holm(pvalues):
         running = max(running, (len(p) - rank) * p[i])
         adj[i] = min(1.0, running)
     return adj
+
+
+def corrected_ttest(diff: np.ndarray, test_train_ratio: float = 1 / 4) -> float:
+    """Nadeau-Bengio corrected resampled t-test (two-sided p-value) for repeated k-fold CV.
+    The variance is inflated by n_test/n_train because training sets of folds overlap."""
+    diff = np.asarray(diff)
+    n = len(diff)
+    var = diff.var(ddof=1)
+    if var == 0:
+        return 1.0
+    t_stat = diff.mean() / np.sqrt((1 / n + test_train_ratio) * var)
+    return float(2 * t_dist.sf(abs(t_stat), df=n - 1))
 
 
 def jaccard_top(a: pd.Series, b: pd.Series, k: int = TOP_K) -> float:
@@ -118,11 +130,13 @@ def main():
             best = wide.mean().idxmax()
             others = [c for c in MODELS if c != best]
             raw = [wilcoxon(wide[best], wide[c]).pvalue for c in others]
-            for c, pr, pa in zip(others, raw, holm(raw)):
+            cor = [corrected_ttest(wide[best] - wide[c]) for c in others]
+            for c, pr, pa, pc, pca in zip(others, raw, holm(raw), cor, holm(cor)):
                 rows.append({"dataset": ds, "metric": metric, "friedman_chi2": stat,
                              "friedman_p": p, "best": best, "vs": c,
                              "mean_diff": wide[best].mean() - wide[c].mean(),
                              "wilcoxon_p": pr, "holm_p": pa,
+                             "corrected_t_p": pc, "corrected_t_holm_p": pca,
                              "avg_rank_vs": ranks[c], "avg_rank_best": ranks[best]})
     stats = pd.DataFrame(rows)
     stats.to_csv(RESULTS / "stats_tests.csv", index=False)
