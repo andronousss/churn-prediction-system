@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ChurnScope — Model quality</title>
+<meta name="viewport" content="width=1440"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#f4f6fa;color:#191c24;font-size:14px;line-height:1.45;width:1440px}
+.app{display:flex;min-height:900px;width:1440px}
+.side{width:240px;background:#141b2d;color:#c9d1e3;padding:24px 16px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18px;padding:0 8px 24px}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:#257de0;display:flex;align-items:center;justify-content:center}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-weight:500;color:#c9d1e3}
+.nav.active{background:#25304a;color:#fff}
+.nav svg{flex-shrink:0}
+.nav-sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6f7a93;padding:20px 12px 6px}
+.side-foot{margin-top:auto;padding:12px;border-top:1px solid #25304a;font-size:12px;color:#8b95ab}
+.side-foot b{display:block;color:#fff;font-size:13px;font-weight:600}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:64px;background:#fff;border-bottom:1px solid #e3e7ef;display:flex;align-items:center;padding:0 32px;gap:16px}
+.search{flex:0 0 360px;height:38px;border:1px solid #dde2ec;border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#8a93a6;background:#f8f9fc}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600}
+.pill.demo{background:#fff4dc;color:#8a5a00}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:16px;color:#5b6477;font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#dbe8fb;color:#1b64be;font-weight:700;display:flex;align-items:center;justify-content:center}
+.content{padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.ph h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.ph p{color:#5b6477;margin-top:4px}
+.crumb{color:#5b6477;font-size:13px;margin-bottom:6px}
+.crumb a{color:#2370cd;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid #dde2ec;background:#fff;color:#191c24}
+.btn.primary{background:#257de0;border-color:#257de0;color:#fff}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.row{display:flex;gap:24px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:20px 24px}
+.card h2{font-size:16px;font-weight:600}
+.card .sub{color:#5b6477;font-size:13px;margin-top:2px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.kpi{flex:1}
+.kpi .lbl{color:#5b6477;font-size:13px;font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+.kpi .delta{font-size:13px;margin-top:4px;color:#5b6477}
+.up{color:#b42324;font-weight:600}.down{color:#067a19;font-weight:600}
+.risk{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600}
+.risk i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.risk.high{background:#fde8e8;color:#a41f20}.risk.high i{background:#dc3c3d}
+.risk.med{background:#fef0e6;color:#9a4a12}.risk.med i{background:#f18a59}
+.risk.low{background:#e3f6e6;color:#0b6b1b}.risk.low i{background:#0aac23}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:600;color:#5b6477;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid #e3e7ef;background:#f8f9fc}
+td{white-space:nowrap;padding:12px 12px;border-bottom:1px solid #eef1f6;font-size:14px;vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:#5b6477}
+.bar-bg{height:8px;border-radius:4px;background:#eef1f6;width:100%;position:relative}
+.bar-fg{height:8px;border-radius:4px;position:absolute;left:0;top:0}
+.filters{display:flex;gap:12px;align-items:center}
+.select{height:38px;border:1px solid #dde2ec;border-radius:8px;padding:0 12px;display:flex;align-items:center;gap:10px;background:#fff;font-size:14px}
+.select .k{color:#5b6477}
+.reason{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #eef1f6}
+.reason:last-child{border-bottom:none}
+.rnum{width:28px;height:28px;border-radius:50%;background:#fde8e8;color:#a41f20;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.legend{display:flex;gap:16px;font-size:12px;color:#5b6477}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tabs{display:flex;gap:4px;background:#eef1f6;padding:4px;border-radius:8px}
+.tab{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:500;color:#5b6477}
+.tab.on{background:#fff;color:#191c24;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.steps{display:flex;gap:0;align-items:center}
+.step{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.step .dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.step.done .dot{background:#0aac23;color:#fff}.step.cur .dot{background:#257de0;color:#fff}.step.todo .dot{background:#eef1f6;color:#5b6477}
+.step.todo{color:#8a93a6}
+.line{flex:1;height:2px;background:#dde2ec;margin:0 16px}
+.line.done{background:#0aac23}
+.drop{border:2px dashed #b6d5f8;background:#f5f9ff;border-radius:12px;padding:36px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.alert{border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.alert.err{background:#fdeeee;border:1px solid #f6c9c9}
+.alert.ok{background:#eaf7ec;border:1px solid #bfe6c5}
+.alert.info{background:#eef5fe;border:1px solid #cce3fd}
+code{font-family:'JetBrains Mono',Menlo,monospace;font-size:12.5px;background:#eef1f6;padding:1px 6px;border-radius:4px}
+.best td{background:#f2f8ff}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#257de0;color:#fff;margin-left:8px;vertical-align:middle}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6}
+</style></head>
+<body><div class="app">
+<aside class="side">
+  <div class="logo"><div class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg></div>ChurnScope</div>
+  <div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>At-risk subscribers</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Subscriber card</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>Data upload</span></div><div class="nav active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg><span>Model quality</span></div>
+  <div class="nav-sec">System</div>
+  <div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Settings</span></div>
+  <div class="side-foot"><b>Demo Online School</b>Model v1.3 · scored 11 Dec 2026</div>
+</aside>
+<div class="main">
+  <header class="top">
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a93a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search subscriber by ID or email</div>
+    <span class="pill demo">Demo data</span>
+    <div class="top-r"><span>EN · RU · KZ</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><div class="avatar">AN</div></div>
+  </header>
+  <main class="content">
+<div class="ph"><div><h1>Model quality</h1><p>Comparison on a time-based test set: trained on Jan–Sep 2026, tested on Oct–Nov 2026</p></div>
+<div class="filters"><div class="select"><span class="k">Dataset</span>KKBox (main)<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Retrain model</div></div></div>
+<div class="row">
+ <div class="card kpi"><div class="lbl">Selected model</div><div class="val" style="font-size:24px">CatBoost v1.3</div><div class="delta">Trained 10 Dec 2026 · 41 features</div></div>
+ <div class="card kpi"><div class="lbl">PR-AUC</div><div class="val">0.51</div><div class="delta"><span class="down">+0.30</span> vs rule baseline B1</div></div>
+ <div class="card kpi"><div class="lbl">Recall at top 10%</div><div class="val">68%</div><div class="delta">of churners are in the weekly contact list</div></div>
+ <div class="card kpi"><div class="lbl">Brier score</div><div class="val">0.052</div><div class="delta">lower is better</div></div>
+</div>
+<div class="card" style="padding:0;overflow:hidden">
+ <div style="padding:20px 24px 12px"><h2>Model comparison</h2><div class="sub">Same test set for all models. Baselines B0–B2 show what simple approaches achieve.</div></div>
+ <table><tr><th style="padding-left:24px">Model</th><th class="num">ROC-AUC</th><th class="num">PR-AUC</th><th class="num">Recall @ top 10%</th><th class="num" style="padding-right:24px">Precision @ top 10%</th></tr>
+ <tr class=""><td style='padding-left:24px'><b>B0 · Random ranking</b></td><td class="num">0.50</td><td class="num">0.07</td><td class="num">10%</td><td class="num">7%</td></tr><tr class=""><td style='padding-left:24px'><b>B1 · Rule: no login 14 d or failed payment</b></td><td class="num">—</td><td class="num">0.21</td><td class="num">38%</td><td class="num">27%</td></tr><tr class=""><td style='padding-left:24px'><b>B2 · Logistic Regression</b></td><td class="num">0.81</td><td class="num">0.34</td><td class="num">52%</td><td class="num">36%</td></tr><tr class=""><td style='padding-left:24px'><b>Random Forest</b></td><td class="num">0.86</td><td class="num">0.43</td><td class="num">61%</td><td class="num">43%</td></tr><tr class="best"><td style='padding-left:24px'><b>CatBoost</b><span class=tag>Selected</span></td><td class="num">0.89</td><td class="num">0.51</td><td class="num">68%</td><td class="num">48%</td></tr></table>
+</div>
+<div class="row">
+ <div class="card" style="flex:1.4"><div class="card-h"><div><h2>Global feature importance</h2><div class="sub">Mean |SHAP value| across all scored subscribers</div></div></div>
+ <div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:260px;flex-shrink:0;font-size:13px">Days since last login</div><div class="bar-bg" style="height:10px"><div class="bar-fg" style="height:10px;width:87.5%;background:#6a4ce2"></div></div><div style="width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0.21</div></div><div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:260px;flex-shrink:0;font-size:13px">Lessons watched, last 14 days</div><div class="bar-bg" style="height:10px"><div class="bar-fg" style="height:10px;width:70.8%;background:#6a4ce2"></div></div><div style="width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0.17</div></div><div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:260px;flex-shrink:0;font-size:13px">Change in activity vs previous 14 d</div><div class="bar-bg" style="height:10px"><div class="bar-fg" style="height:10px;width:58.3%;background:#6a4ce2"></div></div><div style="width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0.14</div></div><div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:260px;flex-shrink:0;font-size:13px">Failed payments, last 90 days</div><div class="bar-bg" style="height:10px"><div class="bar-fg" style="height:10px;width:50.0%;background:#6a4ce2"></div></div><div style="width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0.12</div></div><div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:260px;flex-shrink:0;font-size:13px">Homework completion, %</div><div class="bar-bg" style="height:10px"><div class="bar-fg" style="height:10px;width:37.5%;background:#6a4ce2"></div></div><div style="width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0.09</div></div><div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:260px;flex-shrink:0;font-size:13px">Plan type</div><div class="bar-bg" style="height:10px"><div class="bar-fg" style="height:10px;width:29.2%;background:#6a4ce2"></div></div><div style="width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0.07</div></div><div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:260px;flex-shrink:0;font-size:13px">Tenure, months</div><div class="bar-bg" style="height:10px"><div class="bar-fg" style="height:10px;width:20.8%;background:#6a4ce2"></div></div><div style="width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0.05</div></div><div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:260px;flex-shrink:0;font-size:13px">Support tickets, 30 days</div><div class="bar-bg" style="height:10px"><div class="bar-fg" style="height:10px;width:12.5%;background:#6a4ce2"></div></div><div style="width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0.03</div></div></div>
+ <div class="card" style="flex:1"><div class="card-h"><div><h2>Calibration</h2><div class="sub">Does “70%” really mean 70%?</div></div></div>
+ <div style="display:flex;justify-content:center"><svg width="280" height="290" viewBox="0 0 280 290"><rect x="30" y="10" width="240" height="240" fill="none" stroke="#eef1f6"/><line x1="30" y1="250" x2="270" y2="10" stroke="#8a93a6" stroke-dasharray="4 4"/><polyline points="42.0,240.4 66.0,218.8 90.0,185.2 114.0,170.8 138.0,134.8 162.0,125.2 186.0,86.8 210.0,79.6 234.0,50.8 258.0,34.0" fill="none" stroke="#257de0" stroke-width="2"/><circle cx="42.0" cy="240.4" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="66.0" cy="218.8" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="90.0" cy="185.2" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="114.0" cy="170.8" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="138.0" cy="134.8" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="162.0" cy="125.2" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="186.0" cy="86.8" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="210.0" cy="79.6" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="234.0" cy="50.8" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="258.0" cy="34.0" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="150.0" y="280" font-size="11" fill="#5b6477" text-anchor="middle">Predicted probability</text><text x="12" y="130.0" font-size="11" fill="#5b6477" text-anchor="middle" transform="rotate(-90 12 130.0)">Actual churn share</text><text x="30" y="262" font-size="10" fill="#5b6477" text-anchor="middle">0</text><text x="150" y="262" font-size="10" fill="#5b6477" text-anchor="middle">0.5</text><text x="270" y="262" font-size="10" fill="#5b6477" text-anchor="middle">1</text><text x="264" y="30" font-size="11" fill="#5b6477" text-anchor="end">perfect</text></svg></div></div>
+</div></main>
+</div></div></body></html>
