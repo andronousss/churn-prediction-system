@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ChurnScope — Subscriber card</title>
+<meta name="viewport" content="width=1440"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#f4f6fa;color:#191c24;font-size:14px;line-height:1.45;width:1440px}
+.app{display:flex;min-height:900px;width:1440px}
+.side{width:240px;background:#141b2d;color:#c9d1e3;padding:24px 16px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18px;padding:0 8px 24px}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:#257de0;display:flex;align-items:center;justify-content:center}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-weight:500;color:#c9d1e3}
+.nav.active{background:#25304a;color:#fff}
+.nav svg{flex-shrink:0}
+.nav-sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6f7a93;padding:20px 12px 6px}
+.side-foot{margin-top:auto;padding:12px;border-top:1px solid #25304a;font-size:12px;color:#8b95ab}
+.side-foot b{display:block;color:#fff;font-size:13px;font-weight:600}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:64px;background:#fff;border-bottom:1px solid #e3e7ef;display:flex;align-items:center;padding:0 32px;gap:16px}
+.search{flex:0 0 360px;height:38px;border:1px solid #dde2ec;border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#8a93a6;background:#f8f9fc}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600}
+.pill.demo{background:#fff4dc;color:#8a5a00}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:16px;color:#5b6477;font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#dbe8fb;color:#1b64be;font-weight:700;display:flex;align-items:center;justify-content:center}
+.content{padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.ph h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.ph p{color:#5b6477;margin-top:4px}
+.crumb{color:#5b6477;font-size:13px;margin-bottom:6px}
+.crumb a{color:#2370cd;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid #dde2ec;background:#fff;color:#191c24}
+.btn.primary{background:#257de0;border-color:#257de0;color:#fff}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.row{display:flex;gap:24px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:20px 24px}
+.card h2{font-size:16px;font-weight:600}
+.card .sub{color:#5b6477;font-size:13px;margin-top:2px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.kpi{flex:1}
+.kpi .lbl{color:#5b6477;font-size:13px;font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+.kpi .delta{font-size:13px;margin-top:4px;color:#5b6477}
+.up{color:#b42324;font-weight:600}.down{color:#067a19;font-weight:600}
+.risk{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600}
+.risk i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.risk.high{background:#fde8e8;color:#a41f20}.risk.high i{background:#dc3c3d}
+.risk.med{background:#fef0e6;color:#9a4a12}.risk.med i{background:#f18a59}
+.risk.low{background:#e3f6e6;color:#0b6b1b}.risk.low i{background:#0aac23}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:600;color:#5b6477;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid #e3e7ef;background:#f8f9fc}
+td{white-space:nowrap;padding:12px 12px;border-bottom:1px solid #eef1f6;font-size:14px;vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:#5b6477}
+.bar-bg{height:8px;border-radius:4px;background:#eef1f6;width:100%;position:relative}
+.bar-fg{height:8px;border-radius:4px;position:absolute;left:0;top:0}
+.filters{display:flex;gap:12px;align-items:center}
+.select{height:38px;border:1px solid #dde2ec;border-radius:8px;padding:0 12px;display:flex;align-items:center;gap:10px;background:#fff;font-size:14px}
+.select .k{color:#5b6477}
+.reason{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #eef1f6}
+.reason:last-child{border-bottom:none}
+.rnum{width:28px;height:28px;border-radius:50%;background:#fde8e8;color:#a41f20;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.legend{display:flex;gap:16px;font-size:12px;color:#5b6477}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tabs{display:flex;gap:4px;background:#eef1f6;padding:4px;border-radius:8px}
+.tab{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:500;color:#5b6477}
+.tab.on{background:#fff;color:#191c24;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.steps{display:flex;gap:0;align-items:center}
+.step{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.step .dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.step.done .dot{background:#0aac23;color:#fff}.step.cur .dot{background:#257de0;color:#fff}.step.todo .dot{background:#eef1f6;color:#5b6477}
+.step.todo{color:#8a93a6}
+.line{flex:1;height:2px;background:#dde2ec;margin:0 16px}
+.line.done{background:#0aac23}
+.drop{border:2px dashed #b6d5f8;background:#f5f9ff;border-radius:12px;padding:36px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.alert{border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.alert.err{background:#fdeeee;border:1px solid #f6c9c9}
+.alert.ok{background:#eaf7ec;border:1px solid #bfe6c5}
+.alert.info{background:#eef5fe;border:1px solid #cce3fd}
+code{font-family:'JetBrains Mono',Menlo,monospace;font-size:12.5px;background:#eef1f6;padding:1px 6px;border-radius:4px}
+.best td{background:#f2f8ff}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#257de0;color:#fff;margin-left:8px;vertical-align:middle}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6}
+</style></head>
+<body><div class="app">
+<aside class="side">
+  <div class="logo"><div class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg></div>ChurnScope</div>
+  <div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>At-risk subscribers</span></div><div class="nav active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Subscriber card</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>Data upload</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg><span>Model quality</span></div>
+  <div class="nav-sec">System</div>
+  <div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Settings</span></div>
+  <div class="side-foot"><b>Demo Online School</b>Model v1.3 · scored 11 Dec 2026</div>
+</aside>
+<div class="main">
+  <header class="top">
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a93a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search subscriber by ID or email</div>
+    <span class="pill demo">Demo data</span>
+    <div class="top-r"><span>EN · RU · KZ</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><div class="avatar">AN</div></div>
+  </header>
+  <main class="content">
+<div class="ph"><div><div class="crumb"><a>At-risk subscribers</a> / S-10482</div>
+<h1>Subscriber S-10482</h1><p>aigerim.k@… · Monthly plan · Programming · subscriber since 14 Mar 2026</p></div>
+<div class="filters"><div class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Export</div><div class="btn primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Mark as contacted</div></div></div>
+<div class="row">
+ <div class="card" style="width:340px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:12px">
+  <div style="align-self:stretch;display:flex;justify-content:space-between"><h2>Churn risk</h2><span class="risk high"><i></i>High</span></div>
+  <svg width="180" height="124" viewBox="0 0 180 124"><path d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="#eef1f6" stroke-width="14" stroke-linecap="round"/><path d="M20 90 A70 70 0 0 1 157.2 70.5" fill="none" stroke="#dc3c3d" stroke-width="14" stroke-linecap="round"/><text x="90" y="82" font-size="32" font-weight="700" fill="#191c24" text-anchor="middle">91%</text><text x="90" y="118" font-size="11" fill="#5b6477" text-anchor="middle">churn probability, 30 days</text></svg>
+  <table style="margin-top:4px"><tr><td class="muted">Rank in at-risk list</td><td class="num"><b>#1 of 995</b></td></tr>
+  <tr><td class="muted">Monthly fee</td><td class="num"><b>₸ 9,900</b></td></tr>
+  <tr><td class="muted">Next renewal</td><td class="num"><b>18 Dec 2026</b></td></tr>
+  <tr><td class="muted">Lifetime value</td><td class="num"><b>₸ 89,100</b></td></tr>
+  <tr><td class="muted" style="border:none">Last scored</td><td class="num" style="border:none">11 Dec 2026</td></tr></table>
+ </div>
+ <div class="card" style="flex:1">
+  <div class="card-h"><div><h2>Why this subscriber may leave</h2><div class="sub">Top 3 reasons from the model, in plain language</div></div>
+  <span class="muted" style="font-size:12px">Base rate for all subscribers: 6%</span></div>
+  <div class="reason"><div class="rnum">1</div><div style="flex:1"><div style="font-weight:600">No login for 19 days</div><div class="muted" style="font-size:13px;margin-top:2px">Usually logs in every 2–3 days. Subscribers who stop for more than 2 weeks often do not renew.</div></div><div style="width:160px;flex-shrink:0"><div class="muted" style="font-size:11px;margin-bottom:4px">raises risk by +24 pp</div><div class="bar-bg"><div class="bar-fg" style="width:96%;background:#dc3c3d"></div></div></div></div><div class="reason"><div class="rnum">2</div><div style="flex:1"><div style="font-weight:600">Watched 2 lessons in the last 14 days</div><div class="muted" style="font-size:13px;margin-top:2px">Down from 11 lessons in the previous 14 days (−82%).</div></div><div style="width:160px;flex-shrink:0"><div class="muted" style="font-size:11px;margin-bottom:4px">raises risk by +18 pp</div><div class="bar-bg"><div class="bar-fg" style="width:72%;background:#dc3c3d"></div></div></div></div><div class="reason"><div class="rnum">3</div><div style="flex:1"><div style="font-weight:600">Monthly plan, renewal in 6 days</div><div class="muted" style="font-size:13px;margin-top:2px">Monthly subscribers churn 5× more often than annual ones.</div></div><div style="width:160px;flex-shrink:0"><div class="muted" style="font-size:11px;margin-bottom:4px">raises risk by +9 pp</div><div class="bar-bg"><div class="bar-fg" style="width:36%;background:#dc3c3d"></div></div></div></div>
+  <div class="alert info" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2370cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div style="font-size:13px"><b>What lowers the risk:</b> homework completion is 72% (above average), no support complaints. Reasons are computed with SHAP; they show association, not proven cause.</div></div>
+ </div>
+</div>
+<div class="row">
+ <div class="card" style="flex:1.2"><div class="card-h"><div><h2>Activity history</h2><div class="sub">Lessons watched per week, last 12 weeks</div></div>
+ <div class="tabs"><div class="tab on">Lessons</div><div class="tab">Logins</div><div class="tab">Homework</div></div></div>
+ <svg width="600" height="170" viewBox="0 0 600 170"><rect x="10.0" y="42.5" width="30.0" height="103.5" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="25.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W38</text><rect x="60.0" y="25.2" width="30.0" height="120.8" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="75.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W39</text><rect x="110.0" y="59.8" width="30.0" height="86.2" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="125.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W40</text><rect x="160.0" y="42.5" width="30.0" height="103.5" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="175.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W41</text><rect x="210.0" y="8.0" width="30.0" height="138.0" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="225.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W42</text><rect x="260.0" y="42.5" width="30.0" height="103.5" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="275.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W43</text><rect x="310.0" y="59.8" width="30.0" height="86.2" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="325.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W44</text><rect x="360.0" y="42.5" width="30.0" height="103.5" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="375.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W45</text><rect x="410.0" y="77.0" width="30.0" height="69.0" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="425.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W46</text><rect x="460.0" y="111.5" width="30.0" height="34.5" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="475.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W47</text><rect x="510.0" y="128.8" width="30.0" height="17.2" rx="3" fill="#257de0" fill-opacity="0.55"/><text x="525.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W48</text><rect x="560.0" y="128.8" width="30.0" height="17.2" rx="3" fill="#257de0" fill-opacity="1"/><text x="575.0" y="164" font-size="11" fill="#5b6477" text-anchor="middle">W49</text><line x1="0" x2="600" y1="146" y2="146" stroke="#dde2ec"/></svg></div>
+ <div class="card" style="flex:1"><div class="card-h"><div><h2>Payment history</h2><div class="sub">Last 4 payments</div></div></div>
+ <table><tr><th>Date</th><th class="num">Amount</th><th>Status</th></tr><tr><td>11 Nov 2026</td><td class="num">₸ 9,900</td><td><span style="display:inline-flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Paid</span></td></tr><tr><td>11 Oct 2026</td><td class="num">₸ 9,900</td><td><span style="display:inline-flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Paid</span></td></tr><tr><td>11 Sep 2026</td><td class="num">₸ 9,900</td><td><span style="display:inline-flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Paid (2nd attempt)</span></td></tr><tr><td>11 Aug 2026</td><td class="num">₸ 9,900</td><td><span style="display:inline-flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Paid</span></td></tr></table></div>
+</div></main>
+</div></div></body></html>

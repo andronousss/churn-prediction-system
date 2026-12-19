@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ChurnScope — Data upload</title>
+<meta name="viewport" content="width=1440"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#f4f6fa;color:#191c24;font-size:14px;line-height:1.45;width:1440px}
+.app{display:flex;min-height:900px;width:1440px}
+.side{width:240px;background:#141b2d;color:#c9d1e3;padding:24px 16px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18px;padding:0 8px 24px}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:#257de0;display:flex;align-items:center;justify-content:center}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-weight:500;color:#c9d1e3}
+.nav.active{background:#25304a;color:#fff}
+.nav svg{flex-shrink:0}
+.nav-sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6f7a93;padding:20px 12px 6px}
+.side-foot{margin-top:auto;padding:12px;border-top:1px solid #25304a;font-size:12px;color:#8b95ab}
+.side-foot b{display:block;color:#fff;font-size:13px;font-weight:600}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:64px;background:#fff;border-bottom:1px solid #e3e7ef;display:flex;align-items:center;padding:0 32px;gap:16px}
+.search{flex:0 0 360px;height:38px;border:1px solid #dde2ec;border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#8a93a6;background:#f8f9fc}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600}
+.pill.demo{background:#fff4dc;color:#8a5a00}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:16px;color:#5b6477;font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#dbe8fb;color:#1b64be;font-weight:700;display:flex;align-items:center;justify-content:center}
+.content{padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.ph h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.ph p{color:#5b6477;margin-top:4px}
+.crumb{color:#5b6477;font-size:13px;margin-bottom:6px}
+.crumb a{color:#2370cd;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid #dde2ec;background:#fff;color:#191c24}
+.btn.primary{background:#257de0;border-color:#257de0;color:#fff}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.row{display:flex;gap:24px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:20px 24px}
+.card h2{font-size:16px;font-weight:600}
+.card .sub{color:#5b6477;font-size:13px;margin-top:2px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.kpi{flex:1}
+.kpi .lbl{color:#5b6477;font-size:13px;font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+.kpi .delta{font-size:13px;margin-top:4px;color:#5b6477}
+.up{color:#b42324;font-weight:600}.down{color:#067a19;font-weight:600}
+.risk{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600}
+.risk i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.risk.high{background:#fde8e8;color:#a41f20}.risk.high i{background:#dc3c3d}
+.risk.med{background:#fef0e6;color:#9a4a12}.risk.med i{background:#f18a59}
+.risk.low{background:#e3f6e6;color:#0b6b1b}.risk.low i{background:#0aac23}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:600;color:#5b6477;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid #e3e7ef;background:#f8f9fc}
+td{white-space:nowrap;padding:12px 12px;border-bottom:1px solid #eef1f6;font-size:14px;vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:#5b6477}
+.bar-bg{height:8px;border-radius:4px;background:#eef1f6;width:100%;position:relative}
+.bar-fg{height:8px;border-radius:4px;position:absolute;left:0;top:0}
+.filters{display:flex;gap:12px;align-items:center}
+.select{height:38px;border:1px solid #dde2ec;border-radius:8px;padding:0 12px;display:flex;align-items:center;gap:10px;background:#fff;font-size:14px}
+.select .k{color:#5b6477}
+.reason{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #eef1f6}
+.reason:last-child{border-bottom:none}
+.rnum{width:28px;height:28px;border-radius:50%;background:#fde8e8;color:#a41f20;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.legend{display:flex;gap:16px;font-size:12px;color:#5b6477}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tabs{display:flex;gap:4px;background:#eef1f6;padding:4px;border-radius:8px}
+.tab{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:500;color:#5b6477}
+.tab.on{background:#fff;color:#191c24;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.steps{display:flex;gap:0;align-items:center}
+.step{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.step .dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.step.done .dot{background:#0aac23;color:#fff}.step.cur .dot{background:#257de0;color:#fff}.step.todo .dot{background:#eef1f6;color:#5b6477}
+.step.todo{color:#8a93a6}
+.line{flex:1;height:2px;background:#dde2ec;margin:0 16px}
+.line.done{background:#0aac23}
+.drop{border:2px dashed #b6d5f8;background:#f5f9ff;border-radius:12px;padding:36px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.alert{border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.alert.err{background:#fdeeee;border:1px solid #f6c9c9}
+.alert.ok{background:#eaf7ec;border:1px solid #bfe6c5}
+.alert.info{background:#eef5fe;border:1px solid #cce3fd}
+code{font-family:'JetBrains Mono',Menlo,monospace;font-size:12.5px;background:#eef1f6;padding:1px 6px;border-radius:4px}
+.best td{background:#f2f8ff}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#257de0;color:#fff;margin-left:8px;vertical-align:middle}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6}
+</style></head>
+<body><div class="app">
+<aside class="side">
+  <div class="logo"><div class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg></div>ChurnScope</div>
+  <div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>At-risk subscribers</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Subscriber card</span></div><div class="nav active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>Data upload</span></div><div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg><span>Model quality</span></div>
+  <div class="nav-sec">System</div>
+  <div class="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Settings</span></div>
+  <div class="side-foot"><b>Demo Online School</b>Model v1.3 · scored 11 Dec 2026</div>
+</aside>
+<div class="main">
+  <header class="top">
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a93a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search subscriber by ID or email</div>
+    <span class="pill demo">Demo data</span>
+    <div class="top-r"><span>EN · RU · KZ</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><div class="avatar">AN</div></div>
+  </header>
+  <main class="content">
+<div class="ph"><div><h1>Data upload</h1><p>Upload subscriber activity and payments as CSV. Data stays on your server.</p></div>
+<div class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Download CSV template</div></div>
+<div class="card"><div class="steps">
+ <div class="step done"><div class="dot">✓</div>Upload file</div><div class="line done"></div>
+ <div class="step cur"><div class="dot">2</div>Check columns</div><div class="line"></div>
+ <div class="step todo"><div class="dot">3</div>Run scoring</div><div class="line"></div>
+ <div class="step todo"><div class="dot">4</div>Done</div></div></div>
+<div class="row">
+ <div style="flex:1.3;display:flex;flex-direction:column;gap:24px">
+ <div class="card">
+  <div class="drop"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><div style="font-weight:600;font-size:16px">Drag a CSV file here or <span style="color:#2370cd">browse</span></div>
+  <div class="muted">UTF-8, comma-separated, up to 200 MB</div></div>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 16px;border:1px solid #e3e7ef;border-radius:10px">
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><div style="flex:1"><b>activity_december.csv</b><div class="muted" style="font-size:12px">38.4 MB · 196,215 rows</div></div><span class="muted">Remove</span></div>
+ </div>
+ <div class="card"><div class="card-h"><div><h2>Validation result</h2><div class="sub">2 problems must be fixed before scoring</div></div></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+  <div class="alert err"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><div><b>Missing required column <code>signup_date</code></b><div class="muted" style="font-size:13px">Add this column or rename the existing one (for example <code>registration_date</code>) in the template format.</div></div></div>
+  <div class="alert err"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><div><b>Wrong type in <code>event_date</code>: 214 rows</b><div class="muted" style="font-size:13px">Expected YYYY-MM-DD. First bad rows: 18 (“23.11.2026”), 45 (“yesterday”), 112 (empty).</div></div></div>
+  <div class="alert ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Other checks passed</b><div class="muted" style="font-size:13px">subscriber_id is unique per date · no future dates · file encoding UTF-8</div></div></div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:20px"><div class="btn primary" style="opacity:.45">Run scoring</div><div class="btn">Upload a fixed file</div></div>
+ </div></div>
+ <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+ <div class="card"><div class="card-h"><div><h2>Template columns</h2><div class="sub">Required columns must be present</div></div></div>
+ <table><tr><th>Column</th><th>Type</th><th>Required</th><th>Example</th></tr><tr><td><code>subscriber_id</code></td><td class="muted">text</td><td>Yes</td><td class="muted">S-10482</td></tr><tr><td><code>signup_date</code></td><td class="muted">date</td><td>Yes</td><td class="muted">2026-03-14</td></tr><tr><td><code>plan</code></td><td class="muted">text</td><td>Yes</td><td class="muted">monthly</td></tr><tr><td><code>event_date</code></td><td class="muted">date</td><td>Yes</td><td class="muted">2026-11-23</td></tr><tr><td><code>lessons_watched</code></td><td class="muted">integer</td><td>No</td><td class="muted">3</td></tr><tr><td><code>payment_amount</code></td><td class="muted">number</td><td>No</td><td class="muted">9900</td></tr></table></div>
+ <div class="card"><div class="card-h"><div><h2>Upload history</h2></div></div>
+ <table><tr><th>File</th><th>Uploaded</th><th class="num">Rows</th><th>Status</th></tr><tr><td style="display:flex;gap:8px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>payments_nov.csv</td><td class="muted">11 Dec, 09:14</td><td class="num">12,480</td><td><span style="display:inline-flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Scored</span></td></tr><tr><td style="display:flex;gap:8px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>activity_nov.csv</td><td class="muted">11 Dec, 09:12</td><td class="num">184,302</td><td><span style="display:inline-flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0aac23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Scored</span></td></tr><tr><td style="display:flex;gap:8px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>activity_oct.csv</td><td class="muted">10 Nov, 18:40</td><td class="num">—</td><td><span style="display:inline-flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc3c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Rejected</span></td></tr></table></div>
+ </div>
+</div></main>
+</div></div></body></html>
