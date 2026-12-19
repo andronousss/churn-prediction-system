@@ -10,7 +10,7 @@ The text below follows the project proposal (`Churn_Project_Proposal_Andreyev.do
 
 **EN:** Development of a System for Analysis and Forecasting of Subscriber Churn in Online Services
 
-**KK:** Онлайн-сервистер жазылушыларының кетуін талдау және болжау жүйесін әзірлеу \[verify translation\]
+**KK:** Онлайн-сервистер жазылушыларының кетуін талдау және болжау жүйесін әзірлеу
 
 ## Summary
 
